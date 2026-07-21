@@ -23,3 +23,25 @@ test('未知オプションと排他的オプションを報告する', () => {
   assert.deepEqual(options.不明, ['--unknown'])
   assert.ok(options.排他的.some(group => group.includes('--html') && group.includes('--text')))
 })
+
+test('曖昧なオプションは候補の値として後続引数を消費しない', () => {
+  const options = parseOptions(definitions, ['--r', 'value'])
+
+  assert.ok(options.曖昧.some(group => group[0] === '--r'))
+  assert.equal(options.ruby, undefined)
+  assert.deepEqual(options.オペランド, ['value'])
+})
+
+test('不正な短縮オプション連結は途中まで適用しない', () => {
+  const options = parseOptions(definitions, ['-Hx'])
+
+  assert.equal(options.html, undefined)
+  assert.deepEqual(options.不明, ['-Hx'])
+})
+
+test('特殊なプロパティ名を安全に格納する', () => {
+  const options = parseOptions({引数なし: [['constructor']], 排他的: []}, ['constructor'])
+
+  assert.equal(Object.getPrototypeOf(options), null)
+  assert.deepEqual(options.constructor, [true])
+})
