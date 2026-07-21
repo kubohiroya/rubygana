@@ -2,6 +2,8 @@
 
 漢字にルビ(ふりがな)を付けちゃうぞ。
 
+> このリポジトリは[`big-stream/rubygana`](https://github.com/big-stream/rubygana)の保守フォークです。元のCLI互換性を維持しながら、現行Node.js・pnpmと小学校学習指導要領（平成29年告示）の学年別漢字配当表に対応します。
+
 - HTML
 - テキスト文書
 - マークダウン
@@ -16,7 +18,7 @@
 ルビ族以外もどうぞ!
 
 
-## 特徴(rubygana 0.8.1)
+## 特徴(rubygana 0.9.0)
 
 1. ##### HTMLのルビ化
    `<ruby><rb>蝙蝠</rb><rt>こうもり</rt></ruby>`
@@ -56,15 +58,16 @@
 
 ## インストール
 
-なんとかして`git`と`npm`コマンドの環境を入れたあと、こうする。
+Node.js 20.18.1以上とpnpmを用意したあと、こうする。
 
 ```
 # 任意のディレクトリで、ダウンロード
-git clone https://github.com/big-stream/rubygana.git
+git clone https://github.com/kubohiroya/rubygana.git
 
 # インストール(依存ライブラリのダウンロード)
 cd rubygana/
-npm install --global
+pnpm install
+pnpm link --global
 
 # もうrubyganaコマンドが使えるぞ
 rubygana --help
@@ -77,11 +80,16 @@ rubygana --help
 - マークダウンのタグ化: [marked][]
 - HTML解析: [cheerio][]
 
+依存ライブラリと辞書のライセンスは[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)を参照してください。
+
 
 ### オープンソース
 
-MIT License  
-©  2018 ころん:すとりーむ
+MIT License
+
+© 2018 ころん:すとりーむ
+
+© 2026 Hiroya Kubo
 
 
 -------------------------------------------------
@@ -316,6 +324,8 @@ rubygana --sample-text | rubygana -g 7
 
 学年の判断は、文科省[学年別漢字配当表][]、文化庁[常用漢字表][]による。
 
+0.9.0以降は平成29年告示の配当表を使用します。各学年の字数は80、160、200、202、193、191字で、合計1,026字です。データの版・出典・加工内容は[`SOURCES.md`](SOURCES.md)に記録しています。
+
 
 #### `--granularity, -G '粒度'`
 
@@ -535,6 +545,6 @@ rubygana -A | rubygana -w | rubygana -HKs 'h1' | rubygana -s 'p' -g 2 | rubygana
 
 [cheerio]: https://www.npmjs.com/package/cheerio
 
-[学年別漢字配当表]: http://www.mext.go.jp/a_menu/shotou/new-cs/youryou/syo/koku/001.htm
+[学年別漢字配当表]: https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf
 
-[常用漢字表]: http://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/
+[常用漢字表]: https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/

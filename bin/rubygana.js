@@ -10,7 +10,7 @@
 'use strict'
 
 // オプションと標準入力の総合検証、コマンド分岐
-const {標準入力, オプション解析} = require('imay-cli-nodejs')
+const {標準入力, オプション解析} = require('../lib/cli')
 const オプション = オプション解析(require('../lib/options'))
 
 標準入力(コールバック).then(標準入力 => {
@@ -121,7 +121,8 @@ HTML解析: cheerio`
 
 function ライセンスオプション() {
   const msg = `MIT License
-©  2018 ころん:すとりーむ`
+©  2018 ころん:すとりーむ
+©  2026 Hiroya Kubo`
   終了(0, msg)
 }
 
