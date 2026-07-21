@@ -1,0 +1,18 @@
+{
+  "id": "mext-h29",
+  "title": "小学校学習指導要領（平成29年告示）学年別漢字配当表",
+  "sourceUrl": "https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf",
+  "retrievedAt": "2026-07-21",
+  "baseDataset": "mext-h20",
+  "expectedGradeCounts": [80, 160, 200, 202, 193, 191],
+  "expectedElementaryTotal": 1026,
+  "expectedRemainingJoyoCount": 1110,
+  "changesFromMextH20": {
+    "newGrade4": "茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜",
+    "grade5To4": "賀群徳富",
+    "grade6To4": "城",
+    "grade4To5": "囲紀喜救型航告殺士史象賞貯停堂得毒費粉脈歴",
+    "grade4To6": "胃腸",
+    "grade5To6": "恩券承舌銭退敵俵預"
+  }
+}
