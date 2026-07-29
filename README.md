@@ -2,7 +2,7 @@
 
 漢字にルビ(ふりがな)を付けちゃうぞ。
 
-> このリポジトリは[`big-stream/rubygana`](https://github.com/big-stream/rubygana)の保守フォークです。元のCLI互換性を維持しながら、現行Node.js・pnpmと小学校学習指導要領（平成29年告示）の学年別漢字配当表に対応します。
+> このリポジトリは[`big-stream/rubygana`](https://github.com/big-stream/rubygana)の保守フォークです。元のCLI互換性を維持しながら、現行Node.js・pnpmと小学校学習指導要領（平成29年告示）の学年別漢字配当表に対応します。フォーク後の変更は[`CHANGELOG.md`](CHANGELOG.md)を参照してください。
 
 - HTML
 - テキスト文書

@@ -5,6 +5,7 @@
  *
  *  MIT License
  *  ©  2018 ころん:すとりーむ
+ *  ©  2026 Hiroya Kubo
  */
 
 'use strict'

@@ -8,6 +8,7 @@
   },
   "files": [
     "bin/",
+    "CHANGELOG.md",
     "data/",
     "lib/",
     "scripts/",
