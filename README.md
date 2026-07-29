@@ -32,7 +32,12 @@
 詳しい差分は[`CHANGELOG.md`](CHANGELOG.md)、漢字データの根拠は[`SOURCES.md`](SOURCES.md)、依存ライブラリと辞書のライセンスは[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)を参照してください。
 
 
-## 特徴(rubygana 0.9.0)
+## リリース
+
+最新の正式版は[`v0.9.0`](https://github.com/kubohiroya/rubygana/releases/tag/v0.9.0)（2026年7月29日）です。フォーク後の最初の正式リリースで、変更内容は[`CHANGELOG.md`](CHANGELOG.md)に記録しています。
+
+
+## 特徴（rubygana 0.9.0）
 
 1. ##### HTMLのルビ化
    `<ruby><rb>蝙蝠</rb><rt>こうもり</rt></ruby>`

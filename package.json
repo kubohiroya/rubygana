@@ -11,13 +11,15 @@
     "CHANGELOG.md",
     "data/",
     "lib/",
-    "scripts/",
+    "!lib/test-cheerio.js",
     "SOURCES.md",
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "docs:build": "node bin/rubygana.js --readme-html > docs/index.html",
     "lint": "node scripts/lint.js",
+    "pack:check": "node scripts/check-package.js",
+    "prepublishOnly": "pnpm lint && pnpm test && pnpm pack:check",
     "test": "node --test test/*.test.js",
     "minitest": "scripts/minitest.sh"
   },
@@ -45,6 +47,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "packageManager": "pnpm@11.11.0"
 }
