@@ -541,6 +541,8 @@ function readme_html(入力) {
   オプション.md_html = [true]
   オプション整理検証()
   require('../lib/md-html.js')(入力, オプション, (HTML) => {
+    const README文書 = require('../lib/readme-document.js')
+    HTML = README文書(HTML)
     オプション初期化()
     オプション.グループ = '--html'
     オプション.html = [true]
@@ -564,10 +566,10 @@ function readme_html(入力) {
       オプション.グループ = '--add-class'
       オプション.add_class = [true]
       オプション.switch = [true]
-      オプション.css = ['body {font-size: 1.8em;} code{background-color:#cccccc;}']
+      オプション.css = [README文書.css]
       オプション整理検証()
       require('../lib/add-class.js')(ルビ付き, オプション, (クラス付き) => {
-        process.stdout.write(クラス付き)
+        process.stdout.write(README文書.normalize(クラス付き))
         オプション初期化()
       })
     })

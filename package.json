@@ -16,6 +16,7 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
+    "docs:build": "node bin/rubygana.js --readme-html > docs/index.html",
     "lint": "node scripts/lint.js",
     "test": "node --test test/*.test.js",
     "minitest": "scripts/minitest.sh"
@@ -43,7 +44,7 @@
     "marked": "15.0.12"
   },
   "engines": {
-    "node": ">=20.18.1"
+    "node": ">=22"
   },
   "packageManager": "pnpm@11.11.0"
 }

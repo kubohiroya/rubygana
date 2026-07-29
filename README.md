@@ -2,7 +2,7 @@
 
 漢字にルビ(ふりがな)を付けちゃうぞ。
 
-> このリポジトリは[`big-stream/rubygana`](https://github.com/big-stream/rubygana)の保守フォークです。元のCLI互換性を維持しながら、現行Node.js・pnpmと小学校学習指導要領（平成29年告示）の学年別漢字配当表に対応します。フォーク後の変更は[`CHANGELOG.md`](CHANGELOG.md)を参照してください。
+> このリポジトリは[`big-stream/rubygana`](https://github.com/big-stream/rubygana)の保守フォークです。元のCLI互換性を維持しながら、Node.js 22以降・pnpmと小学校学習指導要領（平成29年告示）の学年別漢字配当表に対応します。
 
 - HTML
 - テキスト文書
@@ -16,6 +16,20 @@
 - ルビ付きHTMLを迫られて悩むエンジニア
 
 ルビ族以外もどうぞ!
+
+
+## このフォークについて
+
+上流の`v0.8.1`を基点に、主に次の変更を加えています。
+
+- 学年別漢字配当表を平成29年告示の1,026字へ更新
+- Node.js 22以降とpnpm 11へ実行・開発環境を更新
+- CLIオプション解析をリポジトリ内へ移し、不正な引数の検出を強化
+- 依存パッケージを更新し、ソースコード・CLI・学年別漢字データの自動テストを追加
+- Node.js 22および24で実行するGitHub Actions CIを追加
+- データ出典、第三者ライセンス、フォーク後の変更履歴を文書化
+
+詳しい差分は[`CHANGELOG.md`](CHANGELOG.md)、漢字データの根拠は[`SOURCES.md`](SOURCES.md)、依存ライブラリと辞書のライセンスは[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)を参照してください。
 
 
 ## 特徴(rubygana 0.9.0)
@@ -58,7 +72,7 @@
 
 ## インストール
 
-Node.js 20.18.1以上とpnpmを用意したあと、こうする。
+Node.js 22以上とpnpm 11を用意したあと、このリポジトリからインストールします。リポジトリで固定しているpnpmのバージョンは`package.json`の`packageManager`で確認できます。
 
 ```
 # 任意のディレクトリで、ダウンロード
@@ -66,7 +80,7 @@ git clone https://github.com/kubohiroya/rubygana.git
 
 # インストール(依存ライブラリのダウンロード)
 cd rubygana/
-pnpm install
+pnpm install --frozen-lockfile
 pnpm link --global
 
 # もうrubyganaコマンドが使えるぞ
@@ -97,10 +111,11 @@ MIT License
 ## 使用法
 
 ```
-rubygana [オプション...] [ファイル]
+rubygana [オプション...] [--] [ファイル]
 ```
 
 一つのファイル指定か標準入力が必要で、結果はすべて標準出力。
+`-`から始まるファイル名を指定するときは、オプションの終端を表す`--`をファイル名の前に置きます。
 
 ```
 echo '猫と蝙蝠' | rubygana
@@ -511,6 +526,26 @@ rubyganaコマンド実行に関するコメントを末尾に追加。
 #### `--verbose, -v`
 
 開発用オプション。debug情報を増やす。
+
+
+-------------------------------------------------
+
+## 開発・検証
+
+依存関係をインストールし、構文検証と自動テストを実行します。CIではNode.js 22および24で同じ検証を行います。
+
+```
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm test
+```
+
+`README.md`を変更したときはHTML版を再生成してください。`pnpm test`では、生成結果と`docs/index.html`が一致していることも検証します。
+
+```
+pnpm docs:build
+pnpm test
+```
 
 
 
